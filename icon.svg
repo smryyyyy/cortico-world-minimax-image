@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MiniMax 生图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1035"/>
+      <stop offset="1" stop-color="#3a1d6e"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#ff6fd8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <rect x="12" y="14" width="40" height="30" rx="5" fill="none" stroke="url(#stroke)" stroke-width="3"/>
+  <circle cx="23" cy="24" r="3.4" fill="#ffb347"/>
+  <path d="M13 41 L26 29 L35 38 L41 32 L51 41 Z" fill="url(#stroke)" opacity="0.85"/>
+  <path d="M18 52 C30 48 34 54 46 50" fill="none" stroke="#ff6fd8" stroke-width="3" stroke-linecap="round"/>
+</svg>

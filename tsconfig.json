@@ -1,0 +1,22 @@
+{
+  // 只有 Node 侧代码,lib 里不放 DOM。WebUI 面板另立一份带 DOM 的配置。
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  // tests/webui-client.test.ts 会 import 浏览器侧的 src/webui/client.ts,拉进来的类型链要 DOM;
+  // 它归 tsconfig.web.json 检查,这里排掉,免得 Node 侧被迫带 DOM lib。
+  "exclude": ["node_modules", "dist", "src/webui", "tests/webui-client.test.ts"]
+}

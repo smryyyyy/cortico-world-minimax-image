@@ -1,0 +1,14 @@
+{
+  // 面板在浏览器侧跑:要 DOM 类型。
+  // types 带上 node:框架的 client-panel 类型链会拉到 core/types.ts → providers/pricebook.ts → node:crypto,
+  // 不加载 @types/node 就解析不到那个模块。只影响类型检查,不影响产物。
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "files": [],
+  "exclude": [],
+  "include": ["src/webui/**/*.ts", "tests/webui-client.test.ts"]
+}

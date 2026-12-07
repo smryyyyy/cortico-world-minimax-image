@@ -1,0 +1,86 @@
+{
+  "name": "cortico-world-minimax-image",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MiniMax 生图 —— 给 Coopanion 桌宠的 cortico World 扩展：用 MiniMax-H3-Image 端点文生图与图生图，成图落盘成作品库并贴回对话。 / A cortico World extension that draws and edits images through the MiniMax-H3-Image endpoints, keeps the results on disk and attaches them back to the conversation.",
+  "license": "MIT",
+  "author": "smryyyyy",
+  "homepage": "https://github.com/smryyyyy/cortico-world-minimax-image#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smryyyyy/cortico-world-minimax-image.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smryyyyy/cortico-world-minimax-image/issues"
+  },
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "coopanion",
+    "minimax",
+    "image",
+    "image-generation",
+    "text-to-image"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.28.6",
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "MiniMax 生图",
+    "icon": "icon.svg",
+    "tags": [
+      "creative",
+      "requires-key",
+      "internet",
+      "experimental"
+    ],
+    "describe": "describe.json",
+    "webUiClient": "dist/webui.js",
+    "locales": {
+      "zh": {
+        "displayName": "MiniMax 生图",
+        "description": "用 MiniMax-H3-Image 文生图与图生图，成图落盘成作品库并贴回对话。"
+      },
+      "en": {
+        "displayName": "MiniMax Image",
+        "description": "Draw and edit images through the MiniMax-H3-Image endpoints; results are saved on disk and attached back to the conversation."
+      }
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "scripts",
+    "tools",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "describe.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node scripts/build-webui.mjs",
+    "describe": "tsx tools/describe.mts",
+    "describe:check": "tsx tools/describe.mts --check",
+    "load:probe": "tsx tools/load-probe.mts",
+    "prepublishOnly": "npm run build && npm run describe:check && npm run test",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "typecheck:web": "tsc -p tsconfig.web.json --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "cortico": "^0.2.21",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
